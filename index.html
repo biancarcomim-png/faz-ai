@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faz Aí — Plataforma Segura de Serviços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="page-loader">
+    <div class="loader-logo">Faz <span>Aí</span></div>
+    <div class="security-seals">
+      <div class="seal"><i class="fa-solid fa-shield-halved"></i> Conexão SSL Segura</div>
+    </div>
+    <div class="loader-bar">
+      <div class="loader-bar__fill"></div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <nav class="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo" onclick="app.navigate('landing')">
+        <div class="navbar__logo-icon"><i class="fa-solid fa-hammer"></i></div>
+        <span>Faz <span>Aí</span></span>
+      </a>
+      
+      <div class="security-seals">
+        <span class="seal"><i class="fa-solid fa-lock text-success"></i> Canal Encriptado</span>
+        <span class="badge badge--accent"><i class="fa-solid fa-user-shield"></i> Proteção Ativa</span>
+      </div>
+
+      <div class="navbar__actions">
+        <button class="btn btn--ghost btn--sm" onclick="app.navigate('landing')"><i class="fa-solid fa-house"></i> Início</button>
+        
+        <div id="nav-auth-buttons">
+          <button class="btn btn--outline btn--sm" onclick="app.navigate('login-cliente')">Área do Cliente</button>
+          <button class="btn btn--primary btn--sm" onclick="app.navigate('login-profissional')">Área do Profissional</button>
+        </div>
+
+        <div id="nav-user-profile" class="hidden">
+          <div class="navbar__user">
+            <span id="nav-username">Usuário</span>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="Avatar" class="avatar avatar--sm" id="nav-avatar">
+            
+            <button class="btn btn--ghost btn--sm" onclick="app.showFavoritosUI()" title="Meus Favoritos" style="padding: 0.55rem; color: var(--laranja-400); background: rgba(255,255,255,0.05);"><i class="fa-solid fa-heart"></i></button>
+            
+            <button class="btn btn--icon btn--ghost" onclick="app.logout()" title="Sair de Forma Segura"><i class="fa-solid fa-right-from-bracket"></i></button>
+          </div>
+        </div>
+        <button class="navbar__hamburger" onclick="app.toggleMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="app.toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" onclick="app.toggleMobileMenu()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="mobile-menu__nav">
+      <a href="#" onclick="app.navigate('landing'); app.toggleMobileMenu();"><i class="fa-solid fa-house"></i> Início</a>
+      <a href="#" onclick="app.navigate('cadastro-cliente'); app.toggleMobileMenu();"><i class="fa-solid fa-user"></i> Sou Cliente</a>
+      <a href="#" onclick="app.navigate('cadastro-profissional'); app.toggleMobileMenu();"><i class="fa-solid fa-briefcase"></i> Sou Profissional</a>
+    </div>
+  </div>
+
+  <main class="page-content">
+
+    <section id="view-landing" class="section container app-view">
+      <h1 class="section-title">Soluções Residenciais com <span style="color:var(--accent);">Segurança Máxima</span></h1>
+      <p class="section-sub">Profissionais rigorosamente checados, com antecedentes criminais validados e auditoria psicológica.</p>
+      
+      <div class="form-row" style="margin-top: var(--sp-10); justify-content: center; gap: var(--sp-8); align-items: stretch;">
+        <div class="glass-card text-center" style="flex: 1; max-width: 420px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 3rem; color: var(--accent); margin-bottom: var(--sp-4);"><i class="fa-solid fa-house-user"></i></div>
+            <h2>Preciso de um Profissional</h2>
+            <p style="color: var(--texto-claro); font-size: var(--fs-sm); margin-bottom: var(--sp-6);">Contrate eletricistas, encanadores, mecânicos e suporte de TI com triagem estrita antifraude.</p>
+          </div>
+          <div>
+            <button class="btn btn--primary btn--block" onclick="app.navigate('cadastro-cliente')">Cadastrar como Cliente</button>
+            <p style="margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--texto-muted); margin-bottom: 0;">Já tenho uma conta, <a href="#" onclick="app.navigate('login-cliente')" style="color:var(--accent); font-weight:600;">entrar</a></p>
+          </div>
+        </div>
+
+        <div class="glass-card text-center" style="flex: 1; max-width: 420px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 3rem; color: var(--branco); margin-bottom: var(--sp-4);"><i class="fa-solid fa-user-ninja"></i></div>
+            <h2>Sou Prestador de Serviços</h2>
+            <p style="color: var(--texto-claro); font-size: var(--fs-sm); margin-bottom: var(--sp-6);">Faça parte da elite de manutenção residencial. Passe pela nossa verificação estrita e fature mais.</p>
+          </div>
+          <div>
+            <button class="btn btn--secondary btn--block" onclick="app.navigate('cadastro-profissional')">Cadastrar como Profissional</button>
+            <p style="margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--texto-muted); margin-bottom: 0;">Já tenho uma conta, <a href="#" onclick="app.navigate('login-profissional')" style="color:var(--accent); font-weight:600;">entrar</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-login-cliente" class="section container app-view hidden">
+      <div class="glass-card style-auth">
+        <div class="text-center" style="margin-bottom: var(--sp-6);">
+          <div class="navbar__logo-icon" style="margin: 0 auto var(--sp-3) auto; width: 50px; height: 50px; font-size: 20px;"><i class="fa-solid fa-user"></i></div>
+          <h2>Login do Cliente</h2>
+          <p style="color: var(--texto-muted); font-size: var(--fs-sm);">Acesse seu hub residencial criptografado</p>
+        </div>
+        
+        <form id="form-login-cliente" onsubmit="app.handleLogin(event, 'cliente')">
+          <div class="form-group">
+            <label for="login-cli-user">E-mail ou CPF do Cliente <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-id-card input-icon"></i>
+              <input type="text" id="login-cli-user" placeholder="Digite seu identificador" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-cli-pass">Senha de Acesso <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="login-cli-pass" placeholder="••••••••" required>
+              <button type="button" class="toggle-pass" onclick="app.togglePasswordVisibility('login-cli-pass', this)"><i class="fa-solid fa-eye"></i></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block style-margin-top"><i class="fa-solid fa-shield-check"></i> Autenticar Conta</button>
+        </form>
+        <p class="text-center" style="margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--texto-muted);">Não possui uma conta? <a href="#" onclick="app.navigate('cadastro-cliente')" style="color:var(--accent); font-weight:600;">Cadastre-se aqui</a></p>
+      </div>
+    </section>
+
+    <section id="view-login-profissional" class="section container app-view hidden">
+      <div class="glass-card style-auth">
+        <div class="text-center" style="margin-bottom: var(--sp-6);">
+          <div class="navbar__logo-icon" style="margin: 0 auto var(--sp-3) auto; width: 50px; height: 50px; font-size: 20px; background:var(--grad-azul);"><i class="fa-solid fa-user-tie"></i></div>
+          <h2>Login do Especialista</h2>
+          <p style="color: var(--texto-muted); font-size: var(--fs-sm);">Acesso restrito a prestadores homologados</p>
+        </div>
+
+        <form id="form-login-pro" onsubmit="app.handleLogin(event, 'profissional')">
+          <div class="form-group">
+            <label for="login-pro-user">E-mail ou CPF Corporativo <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-user-shield input-icon"></i>
+              <input type="text" id="login-pro-user" placeholder="Identificador do parceiro" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-pro-pass">Senha Operacional <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="login-pro-pass" placeholder="••••••••" required>
+              <button type="button" class="toggle-pass" onclick="app.togglePasswordVisibility('login-pro-pass', this)"><i class="fa-solid fa-eye"></i></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--secondary btn--block style-margin-top" style="border: 1px solid var(--accent);"><i class="fa-solid fa-key"></i> Entrar no Painel de Controle</button>
+        </form>
+        <p class="text-center" style="margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--texto-muted);">Ainda não é parceiro homologado? <a href="#" onclick="app.navigate('cadastro-profissional')" style="color:var(--accent); font-weight:600;">Inicie o Onboarding</a></p>
+      </div>
+    </section>
+
+    <section id="view-cadastro-cliente" class="section container app-view hidden">
+      <div class="register-split-container">
+        
+        <div class="glass-card tech-landing-panel">
+          <div class="tech-badge"><i class="fa-solid fa-microchip animate-pulse"></i> Ecossistema FazAí Ativo</div>
+          <h2>Conectando Você à Solução Segura</h2>
+          <p class="tech-summary-text">O FazAí nasceu para eliminar a informalidade e a falta de transparência nas contratações residenciais, unindo quem precisa de suporte rápido a profissionais validados em uma estrutura encriptada de ponta a ponta.</p>
+          
+          <div class="tech-image-wrap">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=60" alt="Servidores de Segurança Encriptada">
+            <div class="image-overlay-text"><i class="fa-solid fa-shield-halved"></i> Conexão TLS 1.3 Auditada</div>
+          </div>
+
+          <h3 class="tech-section-subtitle"><i class="fa-solid fa-circle-nodes"></i> Protocolo Operacional: Como Funciona</h3>
+          <div class="tech-steps-grid">
+            <div class="tech-step-card">
+              <div class="step-num-icon">01</div>
+              <h4>Publicação Cripto</h4>
+              <p>Você relata o defeito técnico ou seleciona a categoria desejada diretamente no painel do cliente.</p>
+            </div>
+            <div class="tech-step-card">
+              <div class="step-num-icon">02</div>
+              <h4>Triagem e Match</h4>
+              <p>Profissionais homologados recebem alertas geolocalizados e emitem propostas transparentes.</p>
+            </div>
+            <div class="tech-step-card">
+              <div class="step-num-icon">03</div>
+              <h4>Chat e Execução</h4>
+              <p>Abertura de canal blindado com orçamentos imutáveis e histórico de monitoramento ativo.</p>
+            </div>
+            <div class="tech-step-card">
+              <div class="step-num-icon">04</div>
+              <h4>Custódia Garantida</h4>
+              <p>O pagamento fica retido com segurança no app e só é liberado após sua confirmação de sucesso.</p>
+            </div>
+          </div>
+
+          <h3 class="tech-section-subtitle"><i class="fa-solid fa-chart-bar"></i> Métricas de Eficiência da Rede</h3>
+          <div class="tech-graphics-box">
+            <div class="chart-bar-wrap">
+              <div class="chart-label">Índice de Resolução Positiva <span class="counter-num" data-target="98">0</span>%</div>
+              <div class="chart-track"><div class="chart-fill fill-resolution"></div></div>
+            </div>
+            <div class="chart-bar-wrap" style="margin-top: var(--sp-3);">
+              <div class="chart-label">Redução do Tempo de Busca <span class="counter-num" data-target="85">0</span>%</div>
+              <div class="chart-track"><div class="chart-fill fill-time"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card layout-form-side">
+          <h2>Cadastro de Cliente</h2>
+          <p style="color: var(--texto-muted); margin-bottom: var(--sp-6);">Crie seu cadastro auditado para acionamento de emergências.</p>
+
+          <form id="form-cad-cliente" onsubmit="app.handleCadastroCliente(event)">
+            <div class="form-group">
+              <label for="cad-cli-nome">Nome Completo <span class="req">*</span></label>
+              <input type="text" id="cad-cli-nome" placeholder="Ex: Carlos Medeiros" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cad-cli-email">E-mail de Contato <span class="req">*</span></label>
+                <input type="email" id="cad-cli-email" placeholder="nome@provedor.com" required>
+              </div>
+              <div class="form-group">
+                <label for="cad-cli-tel">Telefone Celular ativo <span class="req">*</span></label>
+                <input type="tel" id="cad-cli-tel" placeholder="(11) 99999-9999" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cad-cli-cpf">CPF <span class="req">*</span></label>
+                <input type="text" id="cad-cli-cpf" placeholder="000.000.000-00" required>
+              </div>
+              <div class="form-group">
+                <label for="cad-cli-cep">CEP de Atendimento <span class="req">*</span></label>
+                <input type="text" id="cad-cli-cep" placeholder="00000-000" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cad-cli-pass">Defina sua Senha Segura <span class="req">*</span></label>
+              <input type="password" id="cad-cli-pass" placeholder="Mínimo 8 dígitos alfanuméricos" required>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block style-margin-top">Finalizar Cadastro de Cliente</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="view-cadastro-profissional" class="section container app-view hidden">
+      <div class="register-split-container">
+        
+        <div class="glass-card tech-landing-panel">
+          <div class="tech-badge badge-blue"><i class="fa-solid fa-user-shield"></i> Onboarding de Elite Homologado</div>
+          <h2>Aumente seu Faturamento com Proteção Total</h2>
+          <p class="tech-summary-text">Seja parceiro da principal plataforma de manutenção residencial monitorada do país. Aqui, valorizamos o seu trabalho autônomo com repasses instantâneos, orçamentos imutáveis e segurança jurídica blindada antifraude.</p>
+          
+          <div class="tech-image-wrap">
+            <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&auto=format&fit=crop&q=60" alt="Engenheiro analisando circuitos eletrônicos">
+            <div class="image-overlay-text"><i class="fa-solid fa-bolt"></i> Sistema de Repasse via Token Ativo</div>
+          </div>
+
+          <h3 class="tech-section-subtitle"><i class="fa-solid fa-gears"></i> Fluxo do Dossiê do Especialista</h3>
+          <div class="tech-steps-grid">
+            <div class="tech-step-card">
+              <div class="step-num-icon">01</div>
+              <h4>Identificação Civil</h4>
+              <p>Envio regulamentado de documentos de identificação civil com criptografia simétrica AES-256.</p>
+            </div>
+            <div class="tech-step-card">
+              <div class="step-num-icon">02</div>
+              <h4>Ficha Criminal</h4>
+              <p>Auditoria mandatória de antecedentes criminais das secretarias de segurança pública estaduais e PF.</p>
+            </div>
+            <div class="tech-step-card">
+              <div class="step-num-icon">03</div>
+              <h4>Face Biometria</h4>
+              <p>Escaneamento geométrico 3D facial para validação de identidade e proteção contra engenharia social.</p>
+            </div>
+            <div class="tech-step-card">
+              <div class="step-num-icon">04</div>
+              <h4>Exame Conduta</h4>
+              <p>Agendamento automático de videoconferência psicotécnica corporativa obrigatória para suporte domiciliar.</p>
+            </div>
+          </div>
+
+          <h3 class="tech-section-subtitle"><i class="fa-solid fa-chart-line"></i> Performance de Faturamento e Credibilidade</h3>
+          <div class="tech-graphics-box">
+            <div class="chart-bar-wrap">
+              <div class="chart-label">Faturamento Médio Mensal dos Homologados (+<span class="counter-num" data-target="45">0</span>%)</div>
+              <div class="chart-track"><div class="chart-fill fill-revenue"></div></div>
+            </div>
+            <div class="chart-bar-wrap" style="margin-top: var(--sp-3);">
+              <div class="chart-label">Taxa de Fidelização e Recorrência de Clientes <span class="counter-num" data-target="92">0</span>%</div>
+              <div class="chart-track"><div class="chart-fill fill-loyalty"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card layout-form-side">
+          <div class="text-center" style="margin-bottom: var(--sp-6);">
+            <span class="badge badge--accent" style="margin-bottom: var(--sp-2);"><i class="fa-solid fa-gavel"></i> Processo Homologatório Mandatório Criminal e Facial</span>
+            <h2>Credenciamento de Especialista</h2>
+            <p style="color: var(--texto-muted); font-size: 13px;">Todas as etapas abaixo possuem preenchimento estrito obrigatório.</p>
+          </div>
+
+          <div class="stepper">
+            <div class="stepper__item active" id="step-pro-1"><div class="stepper__num">1</div><span class="stepper__label">Identificação</span></div>
+            <div class="stepper__bar"></div>
+            <div class="stepper__item" id="step-pro-2"><div class="stepper__num">2</div><span class="stepper__label">Atuação</span></div>
+            <div class="stepper__bar"></div>
+            <div class="stepper__item" id="step-pro-3"><div class="stepper__num">3</div><span class="stepper__label">Dossiê</span></div>
+            <div class="stepper__bar"></div>
+            <div class="stepper__item" id="step-pro-4"><div class="stepper__num">4</div><span class="stepper__label">Biometria</span></div>
+          </div>
+
+          <form id="form-cad-pro" onsubmit="return false;">
+            <div id="panel-pro-step-1" class="pro-step-panel">
+              <h3>1. Identificação Pessoal Regulamentada</h3>
+              <div class="form-group">
+                <label for="cad-pro-nome">Nome Completo Oficial <span class="req">*</span></label>
+                <input type="text" id="cad-pro-nome" placeholder="Conforme documento civil" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label for="cad-pro-email">E-mail <span class="req">*</span></label><input type="email" id="cad-pro-email" required></div>
+                <div class="form-group"><label for="cad-pro-tel">Telefone WhatsApp <span class="req">*</span></label><input type="tel" id="cad-pro-tel" required></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label for="cad-pro-cpf">CPF <span class="req">*</span></label><input type="text" id="cad-pro-cpf" required></div>
+                <div class="form-group"><label for="cad-pro-cep">CEP de Residência <span class="req">*</span></label><input type="text" id="cad-pro-cep" required></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label for="cad-pro-idade">Idade Oficial <span class="req">*</span></label><input type="number" id="cad-pro-idade" min="18" required></div>
+                <div class="form-group">
+                  <label for="cad-pro-genero">Gênero Autodeclarado <span class="req">*</span></label>
+                  <select id="cad-pro-genero" required>
+                    <option value="" disabled selected>Selecione uma opção válida</option>
+                    <option value="Homem">Homem</option>
+                    <option value="Mulher">Mulher</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group"><label for="cad-pro-pass">Senha de Acesso <span class="req">*</span></label><input type="password" id="cad-pro-pass" required></div>
+              <div style="margin-top: var(--sp-6); text-align: right;"><button type="button" class="btn btn--primary" onclick="app.nextProStep(2)">Avançar <i class="fa-solid fa-arrow-right"></i></button></div>
+            </div>
+
+            <div id="panel-pro-step-2" class="pro-step-panel hidden">
+              <h3>2. Atuação Técnica / Profissão</h3>
+              <div class="form-group">
+                <label for="cad-pro-especialidade">Sua Especialização Principal <span class="req">*</span></label>
+                <select id="cad-pro-especialidade" required>
+                  <option value="" disabled selected>Selecione a profissão regulamentada</option>
+                  <option value="informática">Informática</option>
+                  <option value="elétrica">Elétrica</option>
+                  <option value="hidráulica">Hydráulica</option>
+                  <option value="limpeza">Limpeza</option>
+                  <option value="pintura">Pintura</option>
+                  <option value="ar condicionado">Ar Condicionado</option>
+                  <option value="montagem">Montagem</option>
+                  <option value="jardinagem">Jardinagem</option>
+                  <option value="encanamento">Encanamento</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cad-pro-desc">Breve Descrição do Profissional <span class="req">*</span></label>
+                <textarea id="cad-pro-desc" maxlength="400" placeholder="Escreva seu resumo profissional..." required></textarea>
+              </div>
+              <div style="margin-top: var(--sp-6); display: flex; justify-content: space-between;">
+                <button type="button" class="btn btn--ghost" onclick="app.nextProStep(1)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <button type="button" class="btn btn--primary" onclick="app.nextProStep(3)">Avançar <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+
+            <div id="panel-pro-step-3" class="pro-step-panel hidden">
+              <h3>3. Upload de Documentos Comprobatórios Obrigatórios</h3>
+              
+              <div class="form-group style-margin-bottom">
+                <label>Foto do Documento de Identidade Civil (RG/CNH) <span class="req">*</span></label>
+                <div class="upload-zone" onclick="document.getElementById('file-doc').click()">
+                  <i class="fa-solid fa-id-card"></i>
+                  <div class="upload-zone__title">Clique para carregar Foto do Documento</div>
+                  <div class="upload-chip" id="chip-doc"><i class="fa-solid fa-check"></i> Documento Verificado</div>
+                </div>
+                <input type="file" id="file-doc" class="hidden" accept="image/*,.pdf" onchange="app.triggerFileUploaded('chip-doc')" required>
+              </div>
+
+              <div class="form-group style-margin-bottom">
+                <label>Ficha Criminal Antecedentes (PF ou SSP) <span class="req">*</span></label>
+                <div class="upload-zone" onclick="document.getElementById('file-criminal').click()">
+                  <i class="fa-solid fa-gavel"></i>
+                  <div class="upload-zone__title">Clique para carregar a Ficha Criminal</div>
+                  <div class="upload-chip" id="chip-criminal"><i class="fa-solid fa-check"></i> Ficha Criminal Anexada</div>
+                </div>
+                <input type="file" id="file-criminal" class="hidden" accept="image/*,.pdf" onchange="app.triggerFileUploaded('chip-criminal')" required>
+              </div>
+
+              <div class="form-group style-margin-bottom">
+                <label>Foto de Rosto Oficial (Para Perfil) <span class="req">*</span></label>
+                <div class="upload-zone" onclick="document.getElementById('file-perfil').click()">
+                  <i class="fa-solid fa-camera"></i>
+                  <div class="upload-zone__title">Clique para enviar sua Foto Corporativa</div>
+                  <div class="upload-chip" id="chip-perfil"><i class="fa-solid fa-check"></i> Foto Validada</div>
+                </div>
+                <input type="file" id="file-perfil" class="hidden" accept="image/*" onchange="app.triggerFileUploaded('chip-perfil')" required>
+              </div>
+
+              <div class="form-group style-margin-bottom">
+                <label>Currículo Profissional Detalhado <span class="req">*</span></label>
+                <div class="upload-zone" onclick="document.getElementById('file-curriculo').click()">
+                  <i class="fa-solid fa-file-invoice"></i>
+                  <div class="upload-zone__title">Clique para anexar seu Currículo Técnico</div>
+                  <div class="upload-chip" id="chip-curriculo"><i class="fa-solid fa-check"></i> Currículo Sincronizado</div>
+                </div>
+                <input type="file" id="file-curriculo" class="hidden" accept=".pdf,.doc,.docx" onchange="app.triggerFileUploaded('chip-curriculo')" required>
+              </div>
+
+              <div style="margin-top: var(--sp-6); display: flex; justify-content: space-between;">
+                <button type="button" class="btn btn--ghost" onclick="app.nextProStep(2)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <button type="button" class="btn btn--primary" onclick="app.nextProStep(4)">Avançar Biometria <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+
+            <div id="panel-pro-step-4" class="pro-step-panel hidden">
+              <h3>4. Escaneamento Biométrico e Entrevista Psicológica</h3>
+              
+              <div class="glass-card text-center style-margin-bottom" style="background: rgba(0,0,0,0.2); border: 2px dashed var(--accent);">
+                <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: var(--sp-2);"><i class="fa-solid fa-face-viewfinder"></i></div>
+                <h4>Módulo de Reconhecimento Facial Integrado</h4>
+                
+                <div id="facial-box" style="width: 170px; height: 170px; border-radius: 50%; border: 3px solid var(--success); margin: var(--sp-4) auto; background: #000; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                  <div id="facial-status" style="font-size: var(--fs-xs); color: var(--texto-muted);">Aguardando Lente...</div>
+                  <div id="facial-scan-line" class="hidden" style="position: absolute; width: 100%; height: 2px; background: var(--success); top: 0; left: 0; box-shadow: 0 0 10px var(--success);"></div>
+                </div>
+                <button type="button" id="btn-scan-facial" class="btn btn--outline btn--sm" onclick="app.startFacialRecognition()"><i class="fa-solid fa-video"></i> Escanear Geometria Facial</button>
+                <input type="hidden" id="facial-verified" value="false">
+              </div>
+
+              <div class="form-group">
+                <label for="cad-pro-psicologo">Agendamento de Entrevista Psicológica de Conduta Domiciliar <span class="req">*</span></label>
+                <select id="cad-pro-psicologo" required>
+                  <option value="" disabled selected>Escolha um slot disponível para a videoconferência obrigatória</option>
+                  <option value="segunda-10">Segunda-feira às 10:00 (Online via Google Meet Protegido)</option>
+                  <option value="terca-14">Terça-feira às 14:00 (Online via Google Meet Protegido)</option>
+                  <option value="quarta-09">Quarta-feira às 09:00 (Online via Google Meet Protegido)</option>
+                  <option value="quinta-16">Quinta-feira às 16:00 (Online via Google Meet Protegido)</option>
+                </select>
+              </div>
+
+              <div style="margin-top: var(--sp-6); display: flex; justify-content: space-between;">
+                <button type="button" class="btn btn--ghost" onclick="app.nextProStep(3)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <button type="button" class="btn btn--success" onclick="app.handleCadastroProfissional(event)"><i class="fa-solid fa-file-shield"></i> Finalizar Dossiê para Aprovação</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="view-dashboard-cliente" class="section container app-view hidden">
+      <div style="margin-bottom: var(--sp-8);">
+        <h2>Olá! O que vamos resolver hoje?</h2>
+        <p style="color: var(--texto-muted); margin:0;">Selecione o segmento técnico desejado com garantia de segurança ativa.</p>
+      </div>
+
+      <h3>Segmentos Disponíveis</h3>
+      <div class="form-row" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-10);">
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('informática')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-laptop-code"></i></div>
+          <div><h4 style="margin:0;">Informática</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">TI, hardware e redes</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('elétrica')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-bolt"></i></div>
+          <div><h4 style="margin:0;">Elétrica</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Quadros e fiação</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('hidráulica')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-faucet"></i></div>
+          <div><h4 style="margin:0;">Hidráulica</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Vazamentos gerais</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('limpeza')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-broom"></i></div>
+          <div><h4 style="margin:0;">Limpeza</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Pós-obra e faxina</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('pintura')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-paint-roller"></i></div>
+          <div><h4 style="margin:0;">Pintura</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Grafiato e texturas</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('ar condicionado')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-snowflake"></i></div>
+          <div><h4 style="margin:0;">Ar Condicionado</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Higienização split</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('montagem')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-cubes"></i></div>
+          <div><h4 style="margin:0;">Montagem</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Móveis complexos</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('jardinagem')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-seedling"></i></div>
+          <div><h4 style="margin:0;">Jardinagem</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Poda e paisagismo</span></div>
+        </div>
+        <div class="glass-card checkbox-card" onclick="app.filterProfessionalsByCategory('encanamento')">
+          <div style="font-size: 1.5rem; color: var(--accent);"><i class="fa-solid fa-faucet-drip"></i></div>
+          <div><h4 style="margin:0;">Encanamento</h4><span style="font-size: var(--fs-xs); color: var(--texto-muted);">Reparo de esgoto</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--sp-8);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--sp-4);">
+          <h3><i class="fa-solid fa-star" style="color:var(--warning)"></i> Recomendados de Elite (Maior Avaliação)</h3>
+          <span class="badge badge--success">Selo Ouro de Qualidade</span>
+        </div>
+        <div id="container-auto-recomendados" class="form-row" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: var(--sp-6);"></div>
+      </div>
+    </section>
+
+    <section id="view-lista-profissionais" class="section container app-view hidden">
+      <div style="margin-bottom: var(--sp-6);">
+        <button class="btn btn--ghost btn--sm" onclick="app.navigate('dashboard-cliente')"><i class="fa-solid fa-arrow-left"></i> Mudar Segmento</button>
+        <h2 style="margin-top: var(--sp-2);">Profissionais Disponíveis em: <span id="label-categoria-selecionada" style="color:var(--accent);">Especialidade</span></h2>
+      </div>
+
+      <div style="background: rgba(255,255,255,0.03); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); border: 1px solid var(--borda); margin-bottom: var(--sp-6); display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;">
+        <span style="font-size: var(--fs-sm); font-weight: 600;"><i class="fa-solid fa-filter" style="color:var(--accent);"></i> Filtrar Especialista por Gênero:</span>
+        <div style="display: flex; gap: var(--sp-2);">
+          <button class="btn btn--primary btn--sm filter-gender-btn" id="gender-btn-todos" onclick="app.filterProfessionalsByGender('Todos')">Todos</button>
+          <button class="btn btn--ghost btn--sm filter-gender-btn" id="gender-btn-homem" onclick="app.filterProfessionalsByGender('Homem')"><i class="fa-solid fa-mars"></i> Apenas Homens</button>
+          <button class="btn btn--ghost btn--sm filter-gender-btn" id="gender-btn-mulher" onclick="app.filterProfessionalsByGender('Mulher')"><i class="fa-solid fa-venus"></i> Apenas Mulheres</button>
+        </div>
+      </div>
+
+      <div id="grid-profissionais-filtrados" class="form-row" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: var(--sp-6);"></div>
+    </section>
+
+    <section id="view-workspace-servico" class="section container app-view hidden">
+      <div style="margin-bottom: var(--sp-6); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h2>Canal Exclusivo de Atendimento</h2>
+          <p style="color:var(--texto-muted); font-size:var(--fs-sm); margin:0;">Conexão direta auditada sob protocolo TLS 1.3</p>
+        </div>
+        <button class="btn btn--outline btn--sm" id="btn-workspace-back" onclick="app.navigate('dashboard-cliente')"><i class="fa-solid fa-grid-horizontal"></i> Sair do Workspace</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: start;">
+        
+        <div style="display: flex; flex-direction: column; gap: var(--sp-4);">
+          <div class="glass-card" style="padding: var(--sp-4); height: 450px; display: flex; flex-direction: column;">
+            <div style="display:flex; align-items:center; gap:var(--sp-3); border-bottom:1px solid var(--borda); padding-bottom:var(--sp-3); margin-bottom:var(--sp-3);">
+              <img src="" alt="Avatar" class="avatar avatar--md" id="chat-target-avatar">
+              <div>
+                <h4 style="margin:0;" id="chat-target-name">Profissional</h4>
+                <span class="badge badge--success" style="font-size: 10px;"><i class="fa-solid fa-lock"></i> Chat Blindado Ativo</span>
+              </div>
+            </div>
+            <div id="chat-messages-history" style="flex: 1; overflow-y: auto; padding: var(--sp-2); display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-4);"></div>
+            <form id="form-chat-send" onsubmit="app.sendMessageChat(event)" style="display: flex; gap: var(--sp-2);">
+              <input type="text" id="chat-input-text" placeholder="Escreva sua mensagem operacional..." autocomplete="off" required style="background: rgba(0,0,0,0.3);">
+              <button type="submit" class="btn btn--primary" style="border-radius: var(--r-md); padding: 0 var(--sp-4);"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+
+          <div class="glass-card hidden" id="client-feedback-box" style="padding: var(--sp-4) var(--sp-5); background: rgba(30,41,59,0.4); border-color: rgba(249,115,22,0.2);">
+              <h4 style="margin-bottom: var(--sp-1); color: var(--accent);"><i class="fa-solid fa-clipboard-check"></i> Encerramento de Visita Técnica</h4>
+              <p style="color: var(--texto-muted); font-size: 12px; margin-bottom: var(--sp-3);">Informe a resolução do defeito e avalie seu prestador pós-visita.</p>
+              
+              <div class="form-row" style="align-items: center; gap: var(--sp-4);">
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                  <label style="font-size: 12px;">Veredito do Problema:</label>
+                  <select id="feedback-status-problema" style="background: rgba(0,0,0,0.4); color: #fff; padding: 0.5rem 0.8rem; font-size: 13px;">
+                    <option value="Resolvido">Resolvido com Sucesso</option>
+                    <option value="Sendo Resolvido">Sendo Resolvido / Em Andamento</option>
+                    <option value="Não Solucionado">Não Solucionado</option>
+                  </select>
+                </div>
+                
+                <div class="form-group text-center" style="flex: 1; margin-bottom: 0;">
+                  <span style="font-size: 12px; display: block; text-align: center; font-weight: 600; color: var(--texto-claro);">Mude as Estrelas:</span>
+                  <div id="interactive-stars" style="font-size: 1.4rem; cursor: pointer; text-align: center; margin-top: 2px;">
+                    <i class="fa-regular fa-star" onclick="app.setInteractiveRating(1)" data-star="1"></i>
+                    <i class="fa-regular fa-star" onclick="app.setInteractiveRating(2)" data-star="2"></i>
+                    <i class="fa-regular fa-star" onclick="app.setInteractiveRating(3)" data-star="3"></i>
+                    <i class="fa-regular fa-star" onclick="app.setInteractiveRating(4)" data-star="4"></i>
+                    <i class="fa-regular fa-star" onclick="app.setInteractiveRating(5)" data-star="5"></i>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn--success btn--sm btn--block" onclick="app.submitClientFeedback()" style="margin-top: var(--sp-4); font-size: 12px;"><i class="fa-solid fa-circle-check"></i> Enviar Avaliação e Confirmar Status</button>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding: var(--sp-5); min-height: 500px; background: rgba(15,23,42,0.9);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--borda); padding-bottom:var(--sp-3); margin-bottom:var(--sp-4);">
+            <h3><i class="fa-solid fa-calendar-days" style="color:var(--accent);"></i> Histórico de Atendimentos</h3>
+            <span class="badge badge--dark" id="agenda-count">0 Serviços</span>
+          </div>
+          <div id="container-agenda-lista" style="display:flex; flex-direction:column; gap:var(--sp-4);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-dashboard-profissional" class="section container app-view hidden">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--sp-4); margin-bottom: var(--sp-8); align-items: center; flex-wrap: wrap;">
+        <div>
+          <h2>Painel Técnico do Especialista</h2>
+          <p style="color: var(--texto-muted); margin: 0;">Monitore novas solicitações e controle seus ganhos financeiros.</p>
+        </div>
+        <div class="glass-card text-center" style="padding: var(--sp-3) var(--sp-4); background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.25);">
+          <span style="font-size: 11px; font-weight: 700; color: var(--success); text-transform: uppercase;"><i class="fa-solid fa-user-shield"></i> Perfil Homologado</span>
+          <div class="stars" style="margin-top: 4px; display: block;">
+            <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i>
+          </div>
+        </div>
+        <div class="glass-card text-center" style="padding: var(--sp-3) var(--sp-4); background: rgba(249,115,22,0.1); border-color: rgba(249,115,22,0.25);">
+          <span style="font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase;"><i class="fa-solid fa-wallet"></i> Carteira Virtual</span>
+          <h3 style="margin: 4px 0 0 0; font-size: var(--fs-lg);">R$ 480,00</h3>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: start;">
+        <div class="glass-card" style="padding: var(--sp-5); min-height: 480px; background: rgba(11,18,32,0.6);">
+          <div style="border-bottom: 1px solid var(--borda); padding-bottom: var(--sp-3); margin-bottom: var(--sp-4); display: flex; justify-content: space-between; align-items: center;">
+            <h3><i class="fa-solid fa-bell" style="color: var(--accent);"></i> Alertas de Chamados Próximos</h3>
+            <span class="badge badge--accent" id="pro-chamados-count">1 Novo Chamado</span>
+          </div>
+          <div id="container-pro-chamados-recebidos" style="display: flex; flex-direction: column; gap: var(--sp-4);">
+            <div class="card-light" id="card-simulado-pro" style="padding: var(--sp-4); border-left: 4px solid var(--danger);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <h4 style="margin:0; color:var(--texto-escuro);">Carlos Medeiros (Cliente)</h4>
+                <span class="badge" style="background: var(--danger); color:#fff; font-size:10px; font-weight:700;">AGORA</span>
+              </div>
+              <p style="margin: 4px 0 var(--sp-3) 0; font-size: var(--fs-xs); color: var(--texto-escuro-muted); font-style: italic;">"Disjuntor geral da casa derreteu e estou totalmente sem energia elétrica."</p>
+              <div style="display: flex; gap: var(--sp-2); border-top: 1px solid var(--borda-clara); padding-top: var(--sp-3);">
+                <button class="btn btn--outline-dark btn--sm btn--block" onclick="app.recusarChamadoPro('card-simulado-pro')">Recusar</button>
+                <button class="btn btn--success btn--sm btn--block" onclick="app.aceitarChamadoPro('card-simulado-pro', 'Carlos Medeiros', 'elétrica', 'Agora', 'Disjuntor geral da casa derreteu')">Aceitar e Abrir Rota</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="glass-card" style="padding: var(--sp-5); min-height: 480px; background: rgba(15,23,42,0.85);">
+          <div style="border-bottom: 1px solid var(--borda); padding-bottom: var(--sp-3); margin-bottom: var(--sp-4);">
+            <h3><i class="fa-solid fa-calendar-check" style="color: var(--success);"></i> Sua Grade Própria de Atendimento</h3>
+          </div>
+          <div id="container-pro-agenda-lista" style="display: flex; flex-direction: column; gap: var(--sp-4);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-favoritos" class="section container app-view hidden">
+      <div style="margin-bottom: var(--sp-6);">
+        <button class="btn btn--ghost btn--sm" onclick="app.navigate('dashboard-cliente')"><i class="fa-solid fa-arrow-left"></i> Voltar ao Hub</button>
+        <h2 style="margin-top: var(--sp-2);"><i class="fa-solid fa-heart" style="color: var(--danger);"></i> Seus Especialistas <span style="color:var(--accent);">Favoritados</span></h2>
+        <p style="color: var(--texto-muted); margin: 0;">Acesse rapidamente perfis que você já confia no dia a dia.</p>
+      </div>
+      <div id="grid-profissionais-favoritos" class="form-row" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: var(--sp-6);"></div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="modal-contratacao" style="display: none;">
+    <div class="modal-box light-form" style="max-width: 540px;">
+      <div style="text-align: right; margin-top: -10px;"><button type="button" onclick="app.closeContratacaoModal()" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--texto-escuro);">&times;</button></div>
+      <div style="text-align:center; margin-bottom: var(--sp-4);">
+        <h2>Abrir Chamado Técnico Blindado</h2>
+        <p style="font-size: var(--fs-sm); color: var(--texto-escuro-muted);">Selecione o nível de urgência real da situação.</p>
+      </div>
+
+      <form id="form-solicitar-servico" onsubmit="return false;">
+        <input type="hidden" id="modal-hire-pro-id" value="">
+        <div class="form-group" style="text-align: left;">
+          <label>Nível de Urgência da Situação <span class="req">*</span></label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--sp-2); margin-top: 4px;">
+            <label class="checkbox-card" style="flex-direction:column; text-align:center; padding: var(--sp-2);">
+              <input type="radio" name="urgencia-nivel" value="Agora" required onchange="app.toggleDateTimeFields(false)">
+              <span style="font-weight:700; color:var(--danger); margin-top:4px;"><i class="fa-solid fa-triangle-exclamation"></i> Agora</span>
+            </label>
+            <label class="checkbox-card" style="flex-direction:column; text-align:center; padding: var(--sp-2);">
+              <input type="radio" name="urgencia-nivel" value="Hoje" required onchange="app.toggleDateTimeFields(false)">
+              <span style="font-weight:700; color:var(--warning); margin-top:4px;"><i class="fa-solid fa-bolt"></i> Hoje</span>
+            </label>
+            <label class="checkbox-card" style="flex-direction:column; text-align:center; padding: var(--sp-2);">
+              <input type="radio" name="urgencia-nivel" value="Agendar" required onchange="app.toggleDateTimeFields(true)">
+              <span style="font-weight:700; color:var(--azul-500); margin-top:4px;"><i class="fa-solid fa-calendar"></i> Agendar</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group hidden" id="modal-hire-datetime-group" style="text-align: left; margin-top: var(--sp-4);">
+          <label>Escolha o Dia e Horário do Atendimento <span class="req">*</span></label>
+          <div class="form-row">
+            <div class="form-group" style="margin:0;"><input type="date" id="modal-hire-data"></div>
+            <div class="form-group" style="margin:0;"><input type="time" id="modal-hire-hora"></div>
+          </div>
+        </div>
+
+        <div class="form-group" style="text-align: left; margin-top: var(--sp-4);">
+          <label for="modal-hire-descricao">Descreva Detalhadamente o Problema <span class="req">*</span></label>
+          <textarea id="modal-hire-descricao" placeholder="Relate o defeito aqui..." required></textarea>
+        </div>
+
+        <div style="margin-top: var(--sp-6); display: flex; gap: var(--sp-3);">
+          <button type="button" class="btn btn--outline-dark btn--block" onclick="app.closeContratacaoModal()">Cancelar</button>
+          <button type="button" class="btn btn--primary btn--block" onclick="app.confirmHiringProcess(event)"><i class="fa-solid fa-shield-halved"></i> Emitir Ordem de Serviço</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container" style="text-align: center; color: var(--texto-muted); font-size: var(--fs-xs);">
+      <p>&copy; 2026 Faz Aí S.A. Tecnologia Patrimonial e Civil Residencial. Sistema Monitorado por Token.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
